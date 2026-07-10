@@ -3,8 +3,10 @@
 # Hello World, I'm Paulo de Queiroz! 👋
 
 ---
-<!-- GIF de The Last of Us Ajustado e Funcional -->
-<img src="https://media.giphy.com/media/3CK7FBZ7eCVSpJ1tAv/giphy.gif" width="410" alt="The Last of Us GIF" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);">
+
+<!-- Ilustração de Perfil (Basta subir a imagem com o nome avatar.png no seu repositório) -->
+<img src="Avatar.png" width="250" alt="Paulo - Data Analyst Illustration">
+
 <br><br>
 
 ### Data Analyst & Automation Specialist in Training 📊💡
