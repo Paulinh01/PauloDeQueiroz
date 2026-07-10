@@ -3,10 +3,8 @@
 # Hello World, I'm Paulo de Queiroz! 👋
 
 ---
-
-<!-- GIF Temático de The Last of Us (URL alternativa e mais estável) -->
-<img src="https://media3.giphy.com/media/VstfXOBKnHO3gfKy8Y/giphy.gif" width="400" alt="The Last of Us GIF" style="border-radius: 8px;">
-
+<!-- GIF de The Last of Us Ajustado e Funcional -->
+<img src="https://media.giphy.com/media/3CK7FBZ7eCVSpJ1tAv/giphy.gif" width="410" alt="The Last of Us GIF" style="border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);">
 <br><br>
 
 ### Data Analyst & Automation Specialist in Training 📊💡
@@ -14,7 +12,7 @@
 ---
 
 <!-- Links das suas redes profissionais e de contato -->
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/paulo-wesllem-de-queiroz-a07791302/?skipRedirect=true)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/paulo-wesllem-de-queiroz-a07791302/)
 
 </div>
 
@@ -33,21 +31,12 @@ Profissional focado em transformar dados brutos em insights estratégicos e deci
 
 <div align="center">
 
-<!-- Badges técnicas com cores oficiais das ferramentas, centralizadas -->
+<!-- Badges técnicas com as cores oficiais das ferramentas -->
 ![SQL](https://img.shields.io/badge/SQL-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)
 ![Power BI](https://img.shields.io/badge/POWER_BI-F2C811?style=for-the-badge&logo=power-bi&logoColor=black)
 ![DAX](https://img.shields.io/badge/DAX-005A9C?style=for-the-badge&logo=microsoft&logoColor=white)
 ![Python](https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Excel](https://img.shields.io/badge/EXCEL-1F7246?style=for-the-badge&logo=microsoft-excel&logoColor=white)
 ![Git](https://img.shields.io/badge/GIT-F05032?style=for-the-badge&logo=git&logoColor=white)
-
-</div>
-
----
-
-<div align="center">
-
-<!-- Card de Estatísticas Gerais do GitHub (Link corrigido para carregar) -->
-[![Estatísticas do GitHub](https://github-readme-stats.vercel.app/api?username=Paulinh01&show_icons=true&theme=tokyonight&count_private=true&hide_border=true)](https://github.com/anuraghazra/github-readme-stats)
 
 </div>
