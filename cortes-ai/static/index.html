@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortes AI</title>
+<style>
+  :root { --bg:#0b0f17; --panel:#121826; --line:#1f2a3d; --txt:#e6edf7; --mut:#8a98b3; --acc:#38bdf8; --acc2:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:22px 28px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:14px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:.5px; }
+  header h1 span { color:var(--acc); }
+  .badge { font-size:12px; padding:4px 10px; border-radius:99px; border:1px solid var(--line); color:var(--mut); }
+  .badge.on { color:#4ade80; border-color:#166534; }
+  nav { display:flex; gap:6px; margin-left:auto; }
+  nav button { background:none; border:1px solid var(--line); color:var(--mut); padding:8px 14px; border-radius:8px; cursor:pointer; }
+  nav button.active { color:var(--txt); border-color:var(--acc); }
+  main { max-width:1100px; margin:0 auto; padding:28px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:20px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  input[type=text], input[type=number], select { background:#0b1220; border:1px solid var(--line); color:var(--txt); padding:12px 14px; border-radius:10px; font-size:15px; }
+  #url { flex:1; min-width:260px; }
+  .btn { background:var(--acc); color:#04111c; border:0; padding:12px 22px; border-radius:10px; font-weight:700; cursor:pointer; font-size:15px; }
+  .btn:disabled { opacity:.5; cursor:wait; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:16px; }
+  .opts label { font-size:12px; color:var(--mut); display:flex; flex-direction:column; gap:6px; }
+  .opts input, .opts select { width:100%; }
+  .or { color:var(--mut); font-size:13px; margin:12px 0 0; }
+  .bar { height:8px; background:#0b1220; border-radius:99px; overflow:hidden; margin-top:10px; }
+  .bar div { height:100%; width:0; background:linear-gradient(90deg,var(--acc),var(--acc2)); transition:width .4s; }
+  #status { color:var(--mut); font-size:14px; }
+  .clips { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px; }
+  .clip { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .clip video { width:100%; aspect-ratio:9/16; background:#000; object-fit:contain; }
+  .clip .b { padding:14px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .clip h3 { margin:0; font-size:15px; }
+  .clip .meta { font-size:12px; color:var(--mut); }
+  .clip .why { font-size:13px; color:#cbd5e1; }
+  .clip .cap { font-size:13px; background:#0b1220; padding:10px; border-radius:8px; white-space:pre-wrap; }
+  .clip .acts { display:flex; gap:8px; margin-top:auto; flex-wrap:wrap; }
+  .clip .acts a, .clip .acts button { font-size:13px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); color:var(--txt); background:#0b1220; text-decoration:none; cursor:pointer; }
+  .score { color:var(--acc2); font-weight:700; }
+  .err { color:#f87171; }
+  .ideas { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:18px; }
+  .idea h3 { margin:0 0 4px; color:var(--acc); }
+  .idea .src { font-size:12px; color:var(--mut); margin-bottom:10px; }
+  .idea ul { margin:0; padding-left:18px; font-size:14px; line-height:1.55; }
+  .tips li { margin-bottom:6px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cortes <span>AI</span></h1>
+  <span id="ai" class="badge">verificando IA…</span>
+  <nav>
+    <button class="active" data-tab="gerar">Gerar cortes</button>
+    <button data-tab="ideias">Ideias de cortes</button>
+  </nav>
+</header>
+
+<main>
+<section id="gerar">
+  <div class="card">
+    <div class="row">
+      <input id="url" type="text" placeholder="Cole o link do vídeo (YouTube, Twitch VOD, Instagram, TikTok…)">
+      <button class="btn" id="go">Gerar cortes</button>
+    </div>
+    <p class="or">…ou envie um arquivo do computador: <input type="file" id="file" accept="video/*"></p>
+    <div class="opts">
+      <label>Nº de cortes <input type="number" id="num" value="5" min="1" max="20"></label>
+      <label>Duração mín. (s) <input type="number" id="min" value="20" min="5"></label>
+      <label>Duração máx. (s) <input type="number" id="max" value="60" min="10"></label>
+      <label>Idioma
+        <select id="lang"><option value="pt">Português</option><option value="en">Inglês</option><option value="es">Espanhol</option><option value="">Detectar</option></select>
+      </label>
+      <label>Formato
+        <select id="layout"><option value="crop">Vertical 9:16 (recorte central)</option><option value="blur">Vertical 9:16 (fundo desfocado)</option><option value="original">Original</option></select>
+      </label>
+      <label>Cor do destaque
+        <select id="color"><option value="amarelo">Amarelo</option><option value="verde">Verde</option><option value="rosa">Rosa</option></select>
+      </label>
+      <label>Seleção
+        <select id="ai_sel"><option value="1">IA (Claude)</option><option value="0">Local (sem IA)</option></select>
+      </label>
+    </div>
+  </div>
+
+  <div class="card hidden" id="prog">
+    <div id="status">Iniciando…</div>
+    <div class="bar"><div id="barfill"></div></div>
+  </div>
+
+  <div class="clips" id="clips"></div>
+</section>
+
+<section id="ideias" class="hidden">
+  <div class="card">
+    <h2 style="margin-top:0">Como escolher bons vídeos para cortar</h2>
+    <ul class="tips">
+      <li><b>Conteúdo longo e falado</b> (podcasts, lives, entrevistas) rende 10–30 cortes por episódio.</li>
+      <li><b>Gancho nos 3 primeiros segundos:</b> pergunta, frase polêmica ou número ("Eu perdi R$ 2 milhões…").</li>
+      <li><b>Publique 2–4 cortes por dia</b> no mesmo nicho; consistência pesa mais que perfeição.</li>
+      <li><b>Direitos autorais:</b> prefira canais que liberam cortes (muitos podcasts permitem e até pagam programas de cortes). Sempre dê crédito ao criador original.</li>
+      <li><b>Título na tela + legenda animada</b> aumentam a retenção — o Cortes AI já queima a legenda.</li>
+    </ul>
+  </div>
+  <div class="ideas" id="ideaList"></div>
+</section>
+</main>
+
+<script>
+const IDEAS = [
+  { t:"Podcasts de entrevista", s:"Flow, Podpah, Inteligência Ltda, Venus, PrimoCast", i:[
+    "Histórias pessoais chocantes / de superação","Opiniões polêmicas do convidado","Momentos de risada descontrolada","Convidado famoso revelando bastidores","\"O que você faria se…\" — respostas inusitadas"]},
+  { t:"Finanças e dinheiro", s:"Primo Rico, Me Poupe, Bruno Perini, Fabio Brazza (Os Primos)", i:[
+    "\"Quanto ganha um…?\" — profissões e salários","Erros financeiros que deixam as pessoas pobres","Investimentos explicados em 60 segundos","Histórias de quem ficou rico (ou faliu)","Golpes e pirâmides desmascarados"]},
+  { t:"Empreendedorismo e vendas", s:"Joel Jota, Flávio Augusto, Caio Carneiro, Alex Hormozi (EN)", i:[
+    "Frases de motivação/disciplina de impacto","Técnicas de venda e negociação","Histórias de empresas que quebraram","Rotina de bilionários","Dicas rápidas de marketing digital"]},
+  { t:"Futebol e esportes", s:"Resenhas, mesas redondas, entrevistas pós-jogo, Cazé TV", i:[
+    "Tretas e discussões ao vivo em mesas redondas","Ex-jogadores contando bastidores de vestiário","Previsões que deram muito errado","Momentos engraçados de narração","Comparações: \"Quem é melhor?\""]},
+  { t:"Games e streamers", s:"Lives da Twitch/Kick/YouTube", i:[
+    "Rage moments e reações exageradas","Jogadas impossíveis / clutches","Doações e mensagens engraçadas no chat","Fails épicos","Collabs entre streamers"]},
+  { t:"Relacionamentos", s:"Podcasts de comportamento, terapeutas, coaches", i:[
+    "Red flags e green flags","Conselhos amorosos polêmicos","Histórias de traição ou términos","Diferenças homem x mulher (debates)","\"Faria ou não faria?\""]},
+  { t:"Saúde, treino e nutrição", s:"Médicos, nutricionistas, personal trainers", i:[
+    "Mitos x verdades sobre dieta","Erros comuns na academia","Transformações e depoimentos","Hábitos que \"envelhecem\" você","O que um médico nunca faria"]},
+  { t:"Curiosidades e ciência", s:"Ciência Todo Dia, Manual do Mundo, documentários, palestras", i:[
+    "Fatos que ninguém conhece","Teorias e mistérios (espaço, história)","Experimentos visuais","Explicações rápidas de fenômenos","\"Por que…?\" — perguntas do dia a dia"]},
+  { t:"Humor e stand-up", s:"Stand-ups liberados, programas de humor", i:[
+    "Piadas curtas com punchline forte","Interações com a plateia","Imitações","Histórias do cotidiano","Melhores improvisos"]},
+  { t:"Política e atualidades", s:"Debates, entrevistas, sabatinas (cuidado com neutralidade)", i:[
+    "Momentos tensos em debates","Respostas evasivas x diretas","Explicação simples de notícias complexas","Checagem de fatos","Frases que viralizaram"]},
+  { t:"Religião e desenvolvimento pessoal", s:"Pregações, palestras, TED/TEDx", i:[
+    "Mensagens de fé e esperança","Reflexões curtas sobre propósito","Histórias de transformação de vida","Frases para começar o dia","Lições de grandes pensadores"]},
+  { t:"Tecnologia e IA", s:"Reviews, entrevistas com CEOs, eventos de lançamento", i:[
+    "Ferramentas de IA que poucos conhecem","Previsões sobre o futuro do trabalho","Truques escondidos do celular","Reações a lançamentos","Profissões que vão acabar"]},
+];
+document.getElementById("ideaList").innerHTML = IDEAS.map(x =>
+  `<div class="card idea"><h3>${x.t}</h3><div class="src">Fontes: ${x.s}</div><ul>${x.i.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== b.dataset.tab));
+});
+
+fetch("/api/ai-status").then(r => r.json()).then(d => {
+  const el = document.getElementById("ai");
+  el.textContent = d.ai ? "IA Claude conectada" : "Modo local (sem chave da IA)";
+  el.classList.toggle("on", d.ai);
+  if (!d.ai) document.getElementById("ai_sel").value = "0";
+});
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+
+function opts() {
+  return { num_clips:+$("num").value, min_len:+$("min").value, max_len:+$("max").value, language:$("lang").value,
+           layout:$("layout").value, color:$("color").value, use_ai:$("ai_sel").value === "1" };
+}
+
+$("go").onclick = async () => {
+  const f = $("file").files[0], url = $("url").value.trim();
+  if (!f && !url) return alert("Cole um link ou escolha um arquivo.");
+  $("go").disabled = true; $("clips").innerHTML = ""; $("prog").classList.remove("hidden");
+  $("status").className = ""; $("status").textContent = f ? "Enviando arquivo…" : "Iniciando…";
+  let r;
+  if (f) {
+    const fd = new FormData(); fd.append("file", f);
+    Object.entries(opts()).forEach(([k,v]) => fd.append(k, v));
+    r = await fetch("/api/upload", { method:"POST", body:fd });
+  } else {
+    r = await fetch("/api/jobs", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ url, ...opts() }) });
+  }
+  const { id } = await r.json();
+  poll(id);
+};
+
+async function poll(id) {
+  const j = await (await fetch(`/api/jobs/${id}`)).json();
+  $("status").textContent = j.error ? "Erro: " + j.error : j.status;
+  $("status").className = j.error ? "err" : "";
+  $("barfill").style.width = j.progress + "%";
+  if (!j.done) return setTimeout(() => poll(id), 1500);
+  $("go").disabled = false;
+  $("clips").innerHTML = j.clips.map((c, i) => {
+    const post = `${c.title}\n\n${c.caption}\n\n${c.hashtags.join(" ")}`;
+    return `<div class="clip">
+      <video src="/files/${id}/${c.file}" controls preload="metadata"></video>
+      <div class="b">
+        <h3>${esc(c.title)}</h3>
+        <div class="meta">${fmt(c.start)} → ${fmt(c.end)} · ${Math.round(c.end - c.start)}s · nota <span class="score">${c.score}</span></div>
+        <div class="why">${esc(c.reason)}</div>
+        <div class="cap" id="cap${i}">${esc(post)}</div>
+        <div class="acts">
+          <a href="/files/${id}/${c.file}?download=true">Baixar MP4</a>
+          <a href="/files/${id}/${c.srt}?download=true">Legenda .srt</a>
+          <button onclick="navigator.clipboard.writeText(document.getElementById('cap${i}').innerText);this.textContent='Copiado!'">Copiar legenda do post</button>
+        </div>
+      </div></div>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
